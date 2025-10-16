@@ -1,33 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+
 import './App.css'
+import countries from "world-countries";
+import CountryInfo from './CountryInfo';
+import { useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
+  console.log("hello world");
+console.log(countries);
 
-  return (
+const top15 = countries;
+
+const sortCountry = top15.sort((a, b) => b.area - a.area);
+const sliceCountry = sortCountry.slice(0,16);
+const filterCountry = sliceCountry.filter((antartica) => antartica.name.common !== "Antarctica");
+console.log(top15);
+const listCountry = filterCountry.map(country => <CountryInfo data = {country} largestCountry = {filterCountry[0]} key={country.cca3}/>)
+return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="body">
+
+        {listCountry}
+         
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
